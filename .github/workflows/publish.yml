@@ -29,6 +29,7 @@ jobs:
           PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
 
       - run: npm test
+      - run: npm run check:plugin
 
       - name: Verificar que las versiones coincidan
         run: node scripts/check-version.mjs

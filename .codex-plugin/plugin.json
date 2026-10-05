@@ -1,0 +1,37 @@
+{
+  "name": "bg-mcp",
+  "version": "0.2.2",
+  "description": "Acceso de solo lectura a cuentas, tarjetas, pension y analitica de gastos de Banco General.",
+  "author": {
+    "name": "Fernando"
+  },
+  "homepage": "https://github.com/fernando1501/bg-mcp",
+  "repository": "https://github.com/fernando1501/bg-mcp",
+  "license": "MIT",
+  "keywords": [
+    "mcp",
+    "banco-general",
+    "banking",
+    "read-only",
+    "panama"
+  ],
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Banco General (solo lectura)",
+    "shortDescription": "Consulta bancaria segura",
+    "longDescription": "Consulta saldos, movimientos, tarjetas, pension y resumenes de gastos de Banco General. El servidor solo permite operaciones de lectura y no puede transferir dinero ni pagar servicios.",
+    "developerName": "Fernando",
+    "category": "Productivity",
+    "capabilities": [
+      "Consultar saldos",
+      "Consultar movimientos",
+      "Analizar gastos"
+    ],
+    "websiteURL": "https://github.com/fernando1501/bg-mcp",
+    "defaultPrompt": [
+      "Muestrame mis cuentas y saldos.",
+      "Resume mis gastos de este mes.",
+      "Busca mis movimientos recientes."
+    ]
+  }
+}

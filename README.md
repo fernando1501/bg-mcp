@@ -2,8 +2,8 @@
 
 Servidor **MCP (stdio) de solo lectura** para la Zona Segura de Banco General.
 
-Expone tus cuentas, tarjetas y pensión a un cliente MCP (Claude Code, Claude
-Desktop, etc.) para poder preguntar cosas como *"¿cuánto gasté en julio?"* o
+Expone tus cuentas, tarjetas y pensión a un cliente MCP (Codex, Claude Code,
+Claude Desktop, etc.) para poder preguntar cosas como *"¿cuánto gasté en julio?"* o
 *"búscame ese cargo de $250"*, sin que el servidor pueda mover un centavo.
 
 ---
@@ -56,6 +56,22 @@ claude mcp add bg --scope user -- npx -y bg-mcp
 ```
 
 `npx` baja el paquete la primera vez, lo cachea y lo ejecuta.
+
+### Codex (local y Cloud)
+
+El repositorio incluye el formato actual de plugins de Codex:
+[`.codex-plugin/plugin.json`](.codex-plugin/plugin.json) declara el plugin y
+[`.mcp.json`](.mcp.json) registra el servidor `stdio`. El tiempo de arranque es
+de tres minutos para que la primera descarga de `npx` y Playwright no haga que
+Cloud descarte el servidor antes de publicar sus tools.
+
+Después de instalar o actualizar el plugin desde el marketplace, abre un chat
+nuevo: los chats existentes no recargan la lista de tools.
+
+En Cloud, el proceso corre dentro de un sandbox Linux independiente. La sesión
+de Banco General queda dentro de ese sandbox y el Keychain de macOS no está
+disponible, así que `remember: true` se comporta como `false`. El login y las
+consultas sí funcionan mientras el entorno tenga acceso de red habilitado.
 
 ### A mano
 
@@ -250,7 +266,7 @@ nada.
 Publica GitHub Actions al empujar un tag de versión:
 
 ```bash
-npm version patch      # sube package.json y arrastra plugin.json
+npm version patch      # sube package.json y arrastra todos los manifiestos
 git push --follow-tags
 ```
 

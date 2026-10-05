@@ -12,6 +12,7 @@
 
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
+import { createRequire } from 'node:module';
 
 import { KEEPALIVE_INTERVAL_MS } from './config.js';
 import { bank } from './http/client.js';
@@ -22,6 +23,7 @@ import { registerCardTools } from './tools/cards.tools.js';
 import { registerTransactionTools } from './tools/transactions.tools.js';
 
 const log = (msg: string) => process.stderr.write(`[bg-mcp] ${msg}\n`);
+const { version: serverVersion } = createRequire(import.meta.url)('../package.json') as { version: string };
 
 /**
  * Liferay idles sessions out, so a long-lived server would otherwise force a
@@ -43,7 +45,7 @@ function startKeepAlive(): NodeJS.Timeout {
 
 async function main(): Promise<void> {
     const server = new McpServer(
-        { name: 'bg-mcp', version: '0.1.0' },
+        { name: 'bg-mcp', version: serverVersion },
         {
             instructions:
                 'Read-only access to the user\'s Banco General accounts. This server can ONLY read: it cannot ' +

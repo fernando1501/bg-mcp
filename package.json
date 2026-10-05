@@ -1,6 +1,6 @@
 {
   "name": "bg-mcp",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Read-only MCP (stdio) server for Banco General's Zona Segura",
   "type": "module",
   "bin": {
@@ -9,17 +9,20 @@
   "main": "dist/index.js",
   "files": [
     "dist",
-    ".claude-plugin"
+    ".claude-plugin",
+    ".codex-plugin",
+    ".mcp.json"
   ],
   "scripts": {
     "build": "tsc",
-    "version": "node scripts/sync-version.mjs && git add .claude-plugin/plugin.json manifest.json",
+    "version": "node scripts/sync-version.mjs && git add .claude-plugin/plugin.json .codex-plugin/plugin.json manifest.json",
     "prepublishOnly": "npm run build",
     "dev": "tsc --watch",
     "start": "node dist/index.js",
     "login": "node dist/cli/bin.js login",
     "test": "node --test test-dist/test/*.test.js",
     "pretest": "tsc -p tsconfig.test.json",
+    "check:plugin": "node scripts/check-plugin.mjs",
     "inspect": "npx @modelcontextprotocol/inspector node dist/index.js",
     "bundle": "bash scripts/bundle.sh"
   },
